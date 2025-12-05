@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Playlists - YouTube AI Manager</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="playlists.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#FF0000" />
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#FF0000" stroke-width="2" />
+                    </svg>
+                    <span>YouTube AI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span>Subscriptions</span>
+                </a>
+                <a href="watch-later.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
+                    </svg>
+                    <span>Watch Later</span>
+                </a>
+                <a href="playlists.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z" />
+                    </svg>
+                    <span>AI Playlists</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <h1>AI Playlists</h1>
+                    <p class="subtitle">Auto-generated from your watch history</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                        Generate New Playlists
+                    </button>
+                </div>
+            </header>
+
+            <!-- Playlist Grid -->
+            <div class="playlist-grid" id="playlistGrid">
+                <div class="loading-state" id="loadingState">
+                    <div class="loader"></div>
+                    <p>Loading playlists...</p>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="#666">
+                    <path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z" />
+                </svg>
+                <h2>No AI Playlists Yet</h2>
+                <p>Generate playlists from your watch history</p>
+                <button class="btn btn-primary" id="emptyGenerateBtn">Generate Playlists</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="playlists.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Later - YouTube AI Manager</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="watch-later.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar (same as dashboard) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#FF0000" />
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#FF0000" stroke-width="2" />
+                    </svg>
+                    <span>YouTube AI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span>Subscriptions</span>
+                </a>
+                <a href="watch-later.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
+                    </svg>
+                    <span>Watch Later</span>
+                </a>
+                <a href="playlists.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z" />
+                    </svg>
+                    <span>AI Playlists</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-stats">
+                <div class="stat">
+                    <span class="stat-value" id="totalVideos">--</span>
+                    <span class="stat-label">Videos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="totalTime">--</span>
+                    <span class="stat-label">Hours</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <h1>Watch Later Organizer</h1>
+                    <p class="subtitle">AI-organized and prioritized</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" id="syncBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                        </svg>
+                        Sync
+                    </button>
+                    <button class="btn btn-primary" id="organizeBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z" />
+                        </svg>
+                        AI Organize
+                    </button>
+                </div>
+            </header>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab active" data-category="all">All</button>
+                <button class="tab" data-category="priority">🔥 Priority</button>
+                <button class="tab" data-category="quick">⚡ Quick (<10min)< /button>
+                        <button class="tab" data-category="long">📺 Long Form</button>
+                        <button class="tab" data-category="outdated">⚠️ Outdated</button>
+            </div>
+
+            <!-- Daily Digest -->
+            <div class="daily-digest" id="dailyDigest">
+                <h3>📅 Today's Recommended Queue</h3>
+                <div class="digest-videos" id="digestVideos">
+                    <p class="digest-hint">AI will suggest videos based on your available time and preferences</p>
+                </div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid">
+                <div class="loading-state" id="loadingState">
+                    <div class="loader"></div>
+                    <p>Loading Watch Later...</p>
+                    <small>Visit <a href="https://www.youtube.com/playlist?list=WL" target="_blank">YouTube Watch
+                            Later</a> to sync</small>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <h2>Watch Later is empty</h2>
+                <p>Add videos to analyze and organize</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="watch-later.js" type="module"></script>
+</body>
+
+</html>

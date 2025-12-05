@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Manager - YouTube AI Manager</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#FF0000" />
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#FF0000" stroke-width="2" />
+                    </svg>
+                    <span>YouTube AI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span>Subscriptions</span>
+                </a>
+                <a href="watch-later.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
+                    </svg>
+                    <span>Watch Later</span>
+                </a>
+                <a href="playlists.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z" />
+                    </svg>
+                    <span>AI Playlists</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-stats">
+                <div class="stat">
+                    <span class="stat-value" id="totalSubs">--</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="keepCount">--</span>
+                    <span class="stat-label">Keep</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="unsubCount">--</span>
+                    <span class="stat-label">Unsub</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <h1>Subscription Manager</h1>
+                    <p class="subtitle">AI-powered subscription analysis and cleanup</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" id="refreshBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                        </svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" id="analyzeBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                        </svg>
+                        Analyze All
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filters & Actions Bar -->
+            <div class="action-bar">
+                <div class="filters">
+                    <div class="search-box">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search channels...">
+                    </div>
+
+                    <div class="filter-group">
+                        <select id="sortBy">
+                            <option value="watchRate">Sort by Watch Rate</option>
+                            <option value="lastWatched">Sort by Last Watched</option>
+                            <option value="name">Sort by Name</option>
+                            <option value="recommendation">Sort by AI Recommendation</option>
+                        </select>
+
+                        <select id="filterBy">
+                            <option value="all">Show All</option>
+                            <option value="keep">Keep</option>
+                            <option value="occasional">Occasional</option>
+                            <option value="unsubscribe">Unsubscribe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bulk-actions">
+                    <button class="btn btn-ghost" id="selectAllBtn">Select All</button>
+                    <button class="btn btn-danger" id="bulkUnsubBtn" disabled>
+                        Unsubscribe Selected (<span id="selectedCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Channel Grid -->
+            <div class="channel-grid" id="channelGrid">
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loader"></div>
+                    <p>Loading subscriptions...</p>
+                    <small>Visit <a href="https://www.youtube.com/feed/channels" target="_blank">YouTube
+                            Subscriptions</a> to sync your data</small>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="#666">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                <h2>No subscriptions found</h2>
+                <p>Visit YouTube to sync your subscription data</p>
+                <a href="https://www.youtube.com/feed/channels" target="_blank" class="btn btn-primary">
+                    Open YouTube Subscriptions
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Unsubscribe Confirmation Modal -->
+    <div class="modal" id="unsubModal">
+        <div class="modal-content">
+            <h2>Confirm Unsubscribe</h2>
+            <p>Are you sure you want to unsubscribe from <span id="unsubCount2">0</span> channels?</p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelUnsubBtn">Cancel</button>
+                <button class="btn btn-danger" id="confirmUnsubBtn">Unsubscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js" type="module"></script>
+</body>
+
+</html>
